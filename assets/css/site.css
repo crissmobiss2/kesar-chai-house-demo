@@ -2877,3 +2877,48 @@ body[data-page="menu"] .phero-media img { object-position: 50% 52%; }
   to { transform: none; }
 }
 [data-menu-editor] > div > div[style*="grid-template-columns"] { grid-template-columns: minmax(0,1fr) 84px 104px !important; }
+/* ==========================================================================
+   24. Mobile ergonomics fixes
+   ========================================================================== */
+
+/* The staff action bar is fixed, so it must fit inside 320px or it drags the
+   whole document sideways. */
+@media (max-width: 440px) {
+  .staff-bar-inner { gap: 0.5rem; }
+  .staff-bar .actions { width: 100%; margin-left: 0; }
+  .staff-bar .actions .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 0.75rem;
+    font-size: 0.8125rem;
+  }
+}
+
+/* Nav rows: 40px was under the brief's 44px minimum. */
+.spynav a { min-height: 44px; }
+.staff-tabs a { min-height: 44px; }
+.menu-cat { scroll-margin-top: calc(var(--hh) + 92px); }
+
+/* Table-of-contents links are a real tap list, not inline prose. */
+.toc a { min-height: 44px; display: flex; align-items: center; }
+
+/* Text links: pad the hit area out to 44px without moving anything visually. */
+.tlink { padding-block: 11px; margin-block: -11px; }
+
+/* Dietary chips were 10px, too small to read at arm's length. */
+.tag { font-size: 0.6875rem; padding: 0.12rem 0.38rem; }
+
+/* Touch devices: specimens that are comfortable with a mouse are not with a
+   thumb. Inline links inside paragraphs are exempt and left alone. */
+@media (pointer: coarse) {
+  .brand { min-height: 44px; display: inline-flex; align-items: center; }
+  .footer-col ul a,
+  .footer-bottom nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .footer-col address a { display: inline-flex; align-items: center; min-height: 44px; }
+  .nav-toggle { min-height: 44px; min-width: 44px; }
+  .btn { min-height: 48px; }
+}
