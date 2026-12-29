@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff settings (demo) | Kesar Chai House</title>
+<meta name="description" content="Demo staff panel for the Kesar Chai House website.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+
+</head>
+<body data-page="staff" class="staff-page">
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+
+<div class="staff-shell">
+  <div class="staff-top">
+    <div class="wrap staff-top-inner">
+      <div>
+        <h1>Site settings</h1>
+        <p>Signed in as Priya (owner) · demo panel, changes stay in this browser</p>
+      </div>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+        <a class="btn btn-light" href="index.html">View site</a>
+        <a class="btn btn-light" href="presale.html">View presale page</a>
+      </div>
+    </div>
+  </div>
+
+  <nav class="staff-tabs" aria-label="Settings sections">
+    <div class="wrap" style="display:flex;gap:.35rem;overflow-x:auto">
+      <a href="#mode" class="on">Site mode</a>
+      <a href="#presale">Presale</a>
+      <a href="#hours">Hours</a>
+      <a href="#menu">Menu</a>
+      <a href="#careers">Careers</a>
+      <a href="#catering">Catering</a>
+      <a href="#links">Links</a>
+      <a href="#legal">Legal</a>
+      <a href="#copy">Page text</a>
+      <a href="#handover">Handover</a>
+    </div>
+  </nav>
+
+  <div class="wrap" style="padding-block:clamp(1.5rem,4vw,2.75rem)">
+    <div class="grid" style="grid-template-columns:minmax(0,1fr);gap:1.5rem;align-items:start" data-staff-grid>
+
+      <div>
+        <!-- SITE MODE -->
+        <section class="panel" id="mode">
+          <h2>Site mode</h2>
+          <p class="panel-sub">This is the switch the scope calls “before and after opening”. It changes the header button, the homepage button, the delivery links and the presale page's place in the navigation, all at once.</p>
+
+          <div class="seg" role="radiogroup" aria-label="Site mode">
+            <label><input type="radio" name="stage" value="preopen"><span>Pre-opening</span></label>
+            <label><input type="radio" name="stage" value="open"><span>Open</span></label>
+          </div>
+
+          <div class="preview-strip" style="margin-top:1.25rem" data-mode-preview></div>
+        </section>
+
+        <!-- PRESALE -->
+        <section class="panel" id="presale" style="margin-top:1.25rem">
+          <h2>Presale credit</h2>
+          <p class="panel-sub">Every value here drives the presale page and the homepage band. Nothing requires a code change.</p>
+
+          <div class="switch-row">
+            <div class="meta">
+              <strong>Sales open</strong>
+              <span>Off shows “Coming soon” instead of Buy buttons, with no broken links.</span>
+            </div>
+            <label class="switch"><input type="checkbox" data-field="salesOpen" aria-label="Sales open"><span class="track"></span></label>
+          </div>
+          <div class="switch-row">
+            <div class="meta">
+              <strong>Sold out</strong>
+              <span>Hides every Buy button site-wide and shows the thank-you line.</span>
+            </div>
+            <label class="switch"><input type="checkbox" data-field="soldOut" aria-label="Sold out"><span class="track"></span></label>
+          </div>
+
+          <div class="form-grid" style="margin-top:1.25rem">
+            <div class="field">
+              <label for="p-price">Offer price</label>
+              <input class="input" id="p-price" type="number" min="1" step="1" data-field="price" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="p-bonus">Bonus amount</label>
+              <input class="input" id="p-bonus" type="number" min="0" step="1" data-field="bonus" inputmode="numeric">
+              <span class="hint">Guest spends price + bonus. <span data-total-hint></span></span>
+            </div>
+            <div class="field">
+              <label for="p-cap">Buyer cap</label>
+              <input class="input" id="p-cap" type="number" min="1" step="1" data-field="cap" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="p-spots">Spots left</label>
+              <input class="input" id="p-spots" type="number" min="0" step="1" data-field="spotsLeft" inputmode="numeric">
+              <span class="hint">Staff-set. The site does not read Toast.</span>
+            </div>
+            <div class="field">
+              <label for="p-tasting">Tasting seats left</label>
+              <input class="input" id="p-tasting" type="number" min="0" step="1" data-field="tastingSeats" inputmode="numeric">
+              <span class="hint">At 0, the tasting line disappears everywhere.</span>
+            </div>
+            <div class="field">
+              <label for="p-tdate">Tasting date</label>
+              <input class="input" id="p-tdate" type="text" data-field="tastingDate">
+            </div>
+            <div class="field span-2">
+              <label for="p-egift">Toast eGift card page link</label>
+              <input class="input" id="p-egift" type="url" data-field="egift" placeholder="https://order.toasttab.com/…">
+              <span class="hint">Empty means Buy buttons show “Coming soon”.</span>
+            </div>
+            <div class="field span-2">
+              <label for="p-rewards">Rewards sign-up link</label>
+              <input class="input" id="p-rewards" type="url" data-field="rewards" placeholder="https://…">
+              <span class="hint">Empty hides the rewards line on the presale page.</span>
+            </div>
+          </div>
+
+          <div class="preview-strip" style="margin-top:1.25rem" data-presale-preview></div>
+        </section>
+
+        <!-- HOURS -->
+        <section class="panel" id="hours" style="margin-top:1.25rem">
+          <h2>Hours</h2>
+          <p class="panel-sub">Used on the homepage, the contact page, and the “open now” label. Holiday closures and the notice bar are separate. The notice bar is the fastest way to say “closed for a private event”.</p>
+          <div data-hours-editor></div>
+        </section>
+
+        <!-- MENU -->
+        <section class="panel" id="menu" style="margin-top:1.25rem">
+          <h2>Menu</h2>
+          <p class="panel-sub">Edit a price or description and it changes on the menu page and the homepage cards. Untick “Show” to pull an item without deleting it. The kitchen does this most weeks.</p>
+          <div data-menu-editor></div>
+        </section>
+
+        <!-- CAREERS -->
+        <section class="panel" id="careers" style="margin-top:1.25rem">
+          <h2>Job roles</h2>
+          <p class="panel-sub">Add a role, change the pay or start date, or hide it when the job is filled. Hidden roles disappear from the careers page and the application form.</p>
+          <div data-jobs-editor></div>
+          <button class="btn btn-ghost" type="button" data-add-job style="margin-top:.75rem">Add a role</button>
+        </section>
+
+        <!-- CATERING -->
+        <section class="panel" id="catering" style="margin-top:1.25rem">
+          <h2>Catering packages</h2>
+          <p class="panel-sub">The three cards on the catering page. Change the price, the minimum or the wording.</p>
+          <div data-catering-editor></div>
+        </section>
+
+        <!-- LINKS -->
+        <section class="panel" id="links" style="margin-top:1.25rem">
+          <h2>Toast &amp; delivery links</h2>
+          <p class="panel-sub">Paste the four Toast URLs and up to three delivery apps. Empty fields show “Coming soon” instead of a broken link.</p>
+          <div class="form-grid">
+            <div class="field span-2">
+              <label for="l-ordering">Toast Online Ordering</label>
+              <input class="input" id="l-ordering" type="text" data-scope="links" data-field="ordering" placeholder="https://order.toasttab.com/…">
+            </div>
+            <div class="field span-2">
+              <label for="l-egift">Toast eGift card page</label>
+              <input class="input" id="l-egift" type="text" data-scope="links" data-field="egift" placeholder="https://order.toasttab.com/egift/…">
+            </div>
+            <div class="field span-2">
+              <label for="l-balance">Gift card balance</label>
+              <input class="input" id="l-balance" type="text" data-scope="links" data-field="balance" placeholder="https://…">
+            </div>
+            <div class="field span-2">
+              <label for="l-rewards">Rewards sign-up</label>
+              <input class="input" id="l-rewards" type="text" data-scope="links" data-field="rewards" placeholder="https://…">
+            </div>
+            <div class="field"><label for="l-d0">Delivery app 1</label>
+              <input class="input" id="l-d0" type="text" data-scope="delivery" data-field="0" placeholder="https://…"></div>
+            <div class="field"><label for="l-d1">Delivery app 2</label>
+              <input class="input" id="l-d1" type="text" data-scope="delivery" data-field="1" placeholder="https://…"></div>
+            <div class="field"><label for="l-d2">Delivery app 3</label>
+              <input class="input" id="l-d2" type="text" data-scope="delivery" data-field="2" placeholder="https://…"></div>
+          </div>
+          <p class="small muted" style="margin-top:.9rem">Delivery links only appear on the site once you switch to <strong>Open</strong> mode.</p>
+        </section>
+
+        <!-- LEGAL -->
+        <section class="panel" id="legal" style="margin-top:1.25rem">
+          <h2>Legal text</h2>
+          <p class="panel-sub">One editable block each for the presale terms and the privacy policy. Basic HTML is allowed (<code>&lt;p&gt;</code>, <code>&lt;h2&gt;</code>, <code>&lt;ul&gt;</code>). The last-updated date appears on both pages.</p>
+          <div class="field" style="margin-bottom:1.1rem">
+            <label for="lg-updated">Last updated</label>
+            <input class="input" id="lg-updated" type="text" data-scope="legal" data-field="updated">
+          </div>
+          <div class="field" style="margin-bottom:1.1rem">
+            <label for="lg-terms">Presale terms</label>
+            <textarea class="textarea" id="lg-terms" data-legal="terms" style="min-height:200px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8125rem"></textarea>
+          </div>
+          <div class="field">
+            <label for="lg-privacy">Privacy policy</label>
+            <textarea class="textarea" id="lg-privacy" data-legal="privacy" style="min-height:200px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8125rem"></textarea>
+          </div>
+        </section>
+
+        <!-- PAGE TEXT -->
+        <section class="panel" id="copy" style="margin-top:1.25rem">
+          <h2>Page text</h2>
+          <p class="panel-sub">The two long blocks you are most likely to rewrite. Photos are swapped in the CMS media library.</p>
+          <div class="field" style="margin-bottom:1.1rem">
+            <label for="cp-home">Homepage introduction</label>
+            <textarea class="textarea" id="cp-home" data-copy="home.sub"></textarea>
+          </div>
+          <div class="field">
+            <label for="cp-about">About: founder's note (HTML)</label>
+            <textarea class="textarea" id="cp-about" data-copy="about.note" style="min-height:200px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8125rem"></textarea>
+          </div>
+        </section>
+
+        <!-- NOTICE -->
+        <section class="panel" id="notice" style="margin-top:1.25rem">
+          <h2>Site-wide notice bar</h2>
+          <p class="panel-sub">One line across every page, the quickest way to say “closed for a private event Saturday”. Leave it empty to hide it.</p>
+          <div class="field">
+            <label for="n-text">Message</label>
+            <input class="input" id="n-text" type="text" data-field="noticeBar" maxlength="120" placeholder="Closed for a private event Saturday">
+            <span class="hint">Appears above the header on every page. 120 characters max.</span>
+          </div>
+        </section>
+
+        <!-- HANDOVER -->
+        <section class="panel" id="handover" style="margin-top:1.25rem">
+          <h2>Handover</h2>
+          <p class="panel-sub">What the client owns at the end of the build. Nothing here is a vendor lock-in.</p>
+          <ul class="job-list" style="gap:.6rem">
+            <li>Domain, hosting, analytics, CMS and Stripe accounts registered in the Client's name.</li>
+            <li>Source code and design files delivered as a zip, plus a git repository the Client owns.</li>
+            <li>Two-factor admin logins, one per person. Vendor access removed on request.</li>
+            <li>Written staff guide with screenshots, and one recorded training session.</li>
+            <li>Content export available at any time; no proprietary page builder holding the copy.</li>
+          </ul>
+        </section>
+      </div>
+
+      <aside style="position:sticky;top:5rem">
+        <div class="panel">
+          <h2 style="font-size:var(--t-base)">Live status</h2>
+          <div style="margin-top:.75rem" data-status-card></div>
+        </div>
+        <div class="panel" style="margin-top:1rem">
+          <h2 style="font-size:var(--t-base)">Try this</h2>
+          <ol class="job-list" style="gap:.5rem;margin-top:.6rem">
+            <li>Turn <strong>Sold out</strong> on, save, then open the presale page.</li>
+            <li>Set <strong>Tasting seats</strong> to 0 and check the homepage band.</li>
+            <li>Switch to <strong>Open</strong> mode and watch the header button.</li>
+            <li>Change a menu price and reload the menu page.</li>
+          </ol>
+        </div>
+        <div class="panel" style="margin-top:1rem">
+          <h2 style="font-size:var(--t-base)">Reset</h2>
+          <p class="panel-sub" style="margin-bottom:1rem">Put every setting back to the demo defaults.</p>
+          <button class="btn btn-ghost btn-block" type="button" data-reset>Reset demo settings</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="staff-bar">
+    <div class="staff-bar-inner">
+      <span class="saved" data-saved>Saved. Open the site to see it.</span>
+      <div class="actions">
+        <button class="btn btn-ghost" type="button" data-discard>Discard changes</button>
+        <button class="btn btn-primary" type="button" data-save>Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+<script src="assets/js/content.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/staff.js"></script>
+</body>
+</html>

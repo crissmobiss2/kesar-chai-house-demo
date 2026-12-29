@@ -1,0 +1,4 @@
+# Demo deployment, kept out of search results.
+# Set DEMO=0 and rebuild for the real launch.
+User-agent: *
+Disallow: /
